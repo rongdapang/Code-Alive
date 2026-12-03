@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+frontend/dist/
+frontend/public/pyodide/
+frontend/test-results/
+frontend/playwright-report/
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+.env
+*.log
+

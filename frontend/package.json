@@ -1,0 +1,32 @@
+{
+  "name": "code-alive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/prepare-runtime.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "gsap": "^3.13.0",
+    "lucide-vue-next": "^0.468.0",
+    "monaco-editor": "^0.52.2",
+    "pinia": "^3.0.3",
+    "pyodide": "0.29.3",
+    "vue": "^3.5.25",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^24.10.0",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vue-tsc": "^3.1.0"
+  }
+}

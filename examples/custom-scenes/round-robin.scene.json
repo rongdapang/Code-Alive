@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "title": "调度队列与时间片",
+  "problem": "轮流执行等待中的任务，记录每个时间片的起止时间。",
+  "arrangement": "columns",
+  "components": [
+    {
+      "id": "waiting",
+      "title": "等待调度",
+      "type": "ring",
+      "binding": {
+        "name": "queue",
+        "scope": "global"
+      },
+      "layout": "circle",
+      "identity": {
+        "by": "member"
+      },
+      "appearance": "task",
+      "rules": [
+        {
+          "when": "visit",
+          "color": "violet",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "elapsed",
+      "title": "已经运行的时间片",
+      "type": "timeline",
+      "binding": {
+        "name": "schedule",
+        "scope": "global"
+      },
+      "layout": "time",
+      "identity": {
+        "by": "member"
+      },
+      "appearance": "task",
+      "properties": {
+        "label": "task",
+        "x": "start",
+        "end": "end"
+      },
+      "rules": [
+        {
+          "when": "create",
+          "color": "green",
+          "explain": "新增 {count} 段时间片。",
+          "source": "cause"
+        }
+      ]
+    }
+  ]
+}

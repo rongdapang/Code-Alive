@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "title": "任务依赖与完成顺序",
+  "arrangement": "columns",
+  "components": [
+    {
+      "id": "needs",
+      "title": "尚未解决的依赖",
+      "type": "hierarchy",
+      "binding": {
+        "name": "edges",
+        "scope": "global"
+      },
+      "identity": {
+        "by": "key"
+      },
+      "layout": "tree",
+      "appearance": "task",
+      "relation": {
+        "mode": "adjacency"
+      },
+      "rules": [
+        {
+          "when": "unlink",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "id": "finished",
+      "title": "实际完成次序",
+      "type": "sequence",
+      "binding": {
+        "name": "completed",
+        "scope": "global"
+      },
+      "identity": {
+        "by": "member"
+      },
+      "layout": "column",
+      "appearance": "task"
+    }
+  ]
+}

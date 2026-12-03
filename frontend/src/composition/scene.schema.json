@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:code-alive:scene:1",
+  "title": "Code Alive SceneSchema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 500
+    },
+    "arrangement": {
+      "enum": [
+        "stack",
+        "columns"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "components"
+  ],
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "scope": {
+          "enum": [
+            "visible",
+            "global",
+            "local"
+          ]
+        },
+        "frame": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "enum": [
+            "member",
+            "index",
+            "key",
+            "ref",
+            "field"
+          ]
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        }
+      },
+      "required": [
+        "by"
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "x": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "y": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "end": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "capacity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        }
+      },
+      "required": []
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "references",
+            "adjacency",
+            "field"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "enum": [
+            "create",
+            "remove",
+            "move",
+            "swap",
+            "link",
+            "unlink",
+            "compare",
+            "select",
+            "reject",
+            "update",
+            "visit",
+            "backtrack",
+            "merge",
+            "split",
+            "transfer"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "minCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 72
+        },
+        "color": {
+          "enum": [
+            "blue",
+            "green",
+            "amber",
+            "red",
+            "violet",
+            "neutral"
+          ]
+        },
+        "explain": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 220
+        },
+        "source": {
+          "enum": [
+            "event",
+            "cause"
+          ]
+        },
+        "trigger": {
+          "enum": [
+            "snapshot",
+            "observed"
+          ]
+        }
+      },
+      "required": [
+        "when"
+      ]
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "enum": [
+            "sequence",
+            "grid",
+            "graph",
+            "plane",
+            "ring",
+            "hierarchy",
+            "resource",
+            "timeline",
+            "state"
+          ]
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "layout": {
+          "enum": [
+            "row",
+            "column",
+            "tiles",
+            "matrix",
+            "network",
+            "coordinates",
+            "circle",
+            "tree",
+            "bars",
+            "time",
+            "cards"
+          ]
+        },
+        "appearance": {
+          "enum": [
+            "value",
+            "person",
+            "task",
+            "city",
+            "item",
+            "tile",
+            "node"
+          ]
+        },
+        "properties": {
+          "$ref": "#/$defs/properties"
+        },
+        "relation": {
+          "$ref": "#/$defs/relation"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          },
+          "minItems": 0,
+          "maxItems": 15
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "binding",
+        "identity",
+        "layout",
+        "appearance"
+      ]
+    }
+  }
+}

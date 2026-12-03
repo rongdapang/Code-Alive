@@ -1,0 +1,13 @@
+{
+  "name": "Code Alive 同伴测试",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "forwardPorts": [8780],
+  "portsAttributes": {
+    "8780": { "label": "Code Alive 同伴测试", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bash scripts/codespaces-test.sh prepare",
+  "postStartCommand": "bash scripts/codespaces-test.sh start"
+}
